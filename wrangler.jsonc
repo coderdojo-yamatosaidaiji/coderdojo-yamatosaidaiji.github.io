@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coderdojo-yamatosaidaiji",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    // wouter のクライアントルーティング (/blog/:id など) 用に、存在しないパスは index.html を返す
+    "not_found_handling": "single-page-application"
+  }
+}
