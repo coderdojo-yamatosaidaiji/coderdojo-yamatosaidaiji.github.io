@@ -1,28 +1,25 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>CoderDojo YamatoSaidaiji Archive</title>
-    <style>
-        body { background: #1a1a1a; color: #eee; font-family: sans-serif; text-align: center; margin: 0; padding: 50px; }
-        h1 { color: #00d4ff; }
-        .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
-        .game-card { background: #282828; border: 2px solid #444; border-radius: 15px; padding: 20px; transition: 0.3s; }
-        .game-card:hover { border-color: #00d4ff; }
-        .game-icon { width: 100px; height: 100px; border-radius: 50%; }
-        button { background: #00d4ff; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; margin-top: 15px; border-radius: 5px; }
-    </style>
-</head>
-<body>
-    <h1>CoderDojo YamatoSaidaiji Archive</h1>
-    <p>ブラウザで気軽に遊べます。CoderDojoでのニンジャさんと相談しながら作った作品集です。</p>
-    <div class="game-grid">
-        <div class="game-card">
-            <img src="logo_aoniyoshi_nara.png" class="game-icon" alt="Game Icon">
-            <h2>Circle Escape VIII</h2>
-            <p>40秒生存してショップで強化せよ！</p>
-            <button onclick="location.href='Circle_Escape_VIII/index.html'">PLAY GAME</button>
-        </div>
-    </div>
-</body>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>CoderDojo 大和西大寺</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script
+      defer
+      src="%VITE_ANALYTICS_ENDPOINT%/umami"
+      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+  </body>
+
 </html>
