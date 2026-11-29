@@ -5,6 +5,8 @@
   "observability": {
     "enabled": true
   },
+  // ブランチごとのプレビュー (npx wrangler preview) に必要。空でよい
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // wouter のクライアントルーティング (/blog/:id など) 用に、存在しないパスは index.html を返す
