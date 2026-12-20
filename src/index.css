@@ -15,6 +15,12 @@
   --shadow-hard-lg: 6px 6px 0 0 var(--color-ink);
 }
 
+/* 背景のドット絵だけの差し色。canvas から読むので static で常に出力する */
+@theme static {
+  --color-pixel-red: #ff4b4b;
+  --color-pixel-yellow: #ffa600;
+}
+
 /* DotGothic16 を1/16emずつ重ねて太くする。サイズは16pxの倍数で使う */
 @utility dot-bold {
   font-family: var(--font-dot);
@@ -44,6 +50,11 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.pixel-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='2' height='2' fill='%231a1a1a' fill-opacity='.12'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
 @keyframes mv-fade-in {
   from {
     opacity: 0;
@@ -56,6 +67,18 @@
   from {
     opacity: 0;
     translate: 0 -0.5em;
+  }
+}
+
+@keyframes mv-type-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
   }
 }
 
@@ -79,6 +102,22 @@
   .mv-char {
     animation: mv-char-drop 0.4s steps(4, end)
       calc(250ms + var(--char-index, 0) * 70ms) both;
+  }
+
+  .mv-type,
+  .mv-cursor {
+    --mv-type-delay: calc(150ms + var(--char-index, 0) * 45ms);
+  }
+
+  .mv-type {
+    animation: mv-type-in 0s var(--mv-type-delay) both;
+  }
+
+  /* 打ち終わるまで隠し、そのあと点滅させる */
+  .mv-cursor {
+    animation:
+      mv-type-in 0s var(--mv-type-delay) both,
+      cursor-blink 1s steps(1, end) var(--mv-type-delay) infinite;
   }
 
   @supports (animation-timeline: view()) {
