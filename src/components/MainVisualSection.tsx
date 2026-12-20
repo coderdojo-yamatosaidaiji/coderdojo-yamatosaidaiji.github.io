@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { SITE_INFO } from "@/constants/site";
 import { SECTION_IDS } from "@/constants/sectionIds";
+import PixelBackground from "@/components/PixelBackground";
 
 const HEADING_CHARS: {
   char: string;
@@ -26,7 +27,9 @@ export default function MainVisualSection() {
       id={SECTION_IDS.mainVisual}
       className="mv relative flex min-h-[calc(100svh-4.125rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-32 sm:px-8"
     >
-      <div className="mv-drift w-fit">
+      <PixelBackground />
+
+      <div data-pixel-avoid className="mv-drift relative w-fit">
         <p className="mv-fade mb-3 font-dot text-base leading-[1.5] tracking-normal sm:mb-4">
           {SITE_INFO.title}
         </p>
@@ -67,6 +70,7 @@ export default function MainVisualSection() {
       </div>
 
       <a
+        data-pixel-avoid
         href={`#${SECTION_IDS.about}`}
         className="mv-fade absolute bottom-8 left-1/2 [--mv-delay:1500ms] flex -translate-x-1/2 flex-col items-center font-dot text-base leading-[1.5] tracking-normal text-ink no-underline"
       >
