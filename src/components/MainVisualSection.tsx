@@ -19,10 +19,10 @@ const HEADING_CHARS: {
   { char: "？", size: 2.2, rotate: 12, sparkle: true },
 ];
 
-export default function HeroSection() {
+export default function MainVisualSection() {
   return (
     <section
-      id={SECTION_IDS.hero}
+      id={SECTION_IDS.mainVisual}
       className="relative flex min-h-[calc(100svh-4.125rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-32 sm:px-8"
     >
       <div className="w-fit">

@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { NAV_ITEMS } from "@/constants/nav";
 import { SITE_INFO, EXTERNAL_LINKS } from "@/constants/site";
 
-// 高さ 4.125rem（h-16 + 下線2px）は HeroSection でも使用
+// 高さ 4.125rem（h-16 + 下線2px）は MainVisualSection でも使用
 
 const CTA_CLASS =
   "items-center justify-center border-2 border-ink bg-brand px-4 py-1.5 text-sm font-bold text-white no-underline shadow-hard-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-x-px hover:-translate-y-px hover:shadow-hard-md";
