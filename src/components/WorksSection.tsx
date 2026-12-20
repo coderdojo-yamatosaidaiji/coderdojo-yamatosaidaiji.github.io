@@ -9,7 +9,7 @@ const PREVIEW_COUNT = 3;
 export default function WorksSection() {
   return (
     <>
-      <SectionHeading en="WORKS" ja="生徒さんの作品" dark />
+      <SectionHeading en="WORKS" ja="みんなの作品" dark />
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8">
         {WORKS.slice(0, PREVIEW_COUNT).map((work) => (
