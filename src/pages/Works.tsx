@@ -23,7 +23,7 @@ export default function Works() {
           ← トップへ戻る
         </Link>
 
-        <SectionHeading en="WORKS" ja="生徒さんの作品" as="h1" />
+        <SectionHeading en="WORKS" ja="みんなの作品" as="h1" />
 
         <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8">
           {WORKS.map((work) => (

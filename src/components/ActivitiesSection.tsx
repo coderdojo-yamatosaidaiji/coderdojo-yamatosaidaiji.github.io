@@ -1,6 +1,7 @@
 import { ACTIVITY_FEATURES } from "@/constants/activities";
 import { FAQ_ITEMS } from "@/constants/faq";
 import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
 import { CARD } from "@/lib/styles";
 
 const FAQ_ROW = "grid grid-cols-[1em_1fr] gap-x-3";
@@ -10,7 +11,7 @@ export default function ActivitiesSection() {
     <>
       <SectionHeading en="ACTIVITIES" ja="活動内容" />
 
-      <div className="mb-12 [word-break:auto-phrase]">
+      <Reveal className="mb-12 [word-break:auto-phrase]">
         <p className="mb-4">
           CoderDojoは、プログラミングなどに関心のある子供たちをサポートする活動です。
           <strong className="font-bold text-brand">
@@ -20,11 +21,11 @@ export default function ActivitiesSection() {
         <p>
           子どもたちがやりたいことをやるクラブ活動であり、メンターの方々がそれをサポートしています。
         </p>
-      </div>
+      </Reveal>
 
       <ul className="mb-24 grid grid-cols-1 gap-6 md:grid-cols-2">
         {ACTIVITY_FEATURES.map((feature, index) => (
-          <li key={feature.id} className={`${CARD} p-6`}>
+          <Reveal as="li" key={feature.id} className={`${CARD} p-6`}>
             <h3 className="mb-3 flex items-center gap-4 text-lg font-bold">
               <span
                 aria-hidden="true"
@@ -37,20 +38,20 @@ export default function ActivitiesSection() {
             <p className="text-sm leading-[1.8] text-ink-soft [word-break:auto-phrase]">
               {feature.description}
             </p>
-          </li>
+          </Reveal>
         ))}
       </ul>
 
-      <h3 className="mb-6 flex items-center gap-3">
+      <Reveal as="h3" className="mb-6 flex items-center gap-3">
         <span aria-hidden="true" className="dot-bold text-[32px] leading-none">
           FAQ
         </span>
         <span className="text-base font-bold">よくある質問</span>
-      </h3>
+      </Reveal>
 
       <dl className="flex flex-col gap-4">
         {FAQ_ITEMS.map((faq) => (
-          <div key={faq.q} className={`${CARD} p-5 md:p-6`}>
+          <Reveal key={faq.q} className={`${CARD} p-5 md:p-6`}>
             <dt className={`${FAQ_ROW} mb-2 font-bold`}>
               <span aria-hidden="true" className="dot-bold text-brand">
                 Q
@@ -63,7 +64,7 @@ export default function ActivitiesSection() {
               </span>
               <span className="[word-break:auto-phrase]">{faq.a}</span>
             </dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </>

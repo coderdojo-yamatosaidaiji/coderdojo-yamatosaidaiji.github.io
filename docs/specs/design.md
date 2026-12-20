@@ -72,6 +72,27 @@ WORKS のセクション（背景が `ink`）では、影が見えるように�
 
 - メインビジュアルの「SCROLL ▼」の ▼ は `pixel-hop` でカクッと上下する（`steps(1)` で中間を補わない）。`motion-safe:` を付けているので、OS で「視差効果を減らす」を選んでいると動かない。
 - ページ内の移動は `html { scroll-behavior: smooth }` でなめらかにスクロールする。
+- 動きは [andmade.jp](https://andmade.jp/) を参考にした。イージングは `--ease-out-expo`（`cubic-bezier(0.16, 1, 0.3, 1)`）を基本にする。定義は `src/index.css`。
+- 下に挙げる動きはすべて、「視差効果を減らす」を選んでいると動かず、最初から表示される。
+
+### メインビジュアル
+
+- 読み込み時に「今日は、なにつくる？」が1文字ずつ上から落ちてくる（`mv-char`。`steps(4)` でカクカク動かす）。そのあと、説明文と「SCROLL」が順にフェードインする（`mv-fade`。遅れは `--mv-delay`）。
+- スクロールすると、メインビジュアル全体が薄くなって消え、中身は少し遅れて下へずれる（`mv`・`mv-drift`。`animation-timeline` で動かす）。`animation-timeline` に対応していないブラウザでは消えない。
+
+### スクロールで出てくる要素
+
+- `src/components/Reveal.tsx` で包む。画面に入ると下からフェードインする。動くのは最初の1回だけで、一度出たあとは画面から出て戻ってきても表示したまま動かない。
+- 判定は `src/hooks/useScrollAnimation.ts` の IntersectionObserver。画面の下 10% より上に入ったら要素に `data-revealed` を付け、監視をやめる。CSS は `data-revealed` の有無で見た目を切り替える。
+- 同時に画面に入った要素は、90ms ずつ遅らせて順に出す（最大 450ms）。
+- `Reveal` の中では次のクラスも使える。`move={false}` にすると、`Reveal` 自身は動かず中の要素だけが動く。
+
+| クラス | 動き | 使いどころ |
+| --- | --- | --- |
+| `reveal-wipe` | 左から右へ切り抜いて出す | セクション見出しの日本語 |
+| `reveal-char` | 1文字ずつ出す（`--char-index` で順番を指定） | セクション見出しの英字 |
+
+- 押せる部品（`PRESSABLE` を使うボタン・カード）には `Reveal` を直接付けず、外側の要素（`li` や `div`）を `Reveal` にする。`Reveal` の `transition` でホバーの動きが上書きされてしまうため。
 
 ## レイアウト
 

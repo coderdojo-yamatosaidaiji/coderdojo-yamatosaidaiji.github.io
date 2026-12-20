@@ -1,6 +1,7 @@
 import type { Work } from "@/constants/works";
 import { CARD, TAG } from "@/lib/styles";
 import { formatDate } from "@/lib/date";
+import Reveal from "@/components/Reveal";
 
 interface WorkCardProps {
   work: Work;
@@ -10,7 +11,10 @@ interface WorkCardProps {
 export default function WorkCard({ work, onDark = false }: WorkCardProps) {
   return (
     // cn だと shadow-hard と shadow-brand の片方が消えるので文字列で連結
-    <article className={`${CARD} overflow-hidden ${onDark ? "shadow-brand" : ""}`}>
+    <Reveal
+      as="article"
+      className={`${CARD} overflow-hidden ${onDark ? "shadow-brand" : ""}`}
+    >
       <div className="aspect-4/3 w-full overflow-hidden border-b-2 border-ink bg-paper">
         <img
           src={work.thumbnail}
@@ -37,6 +41,6 @@ export default function WorkCard({ work, onDark = false }: WorkCardProps) {
           {work.description}
         </p>
       </div>
-    </article>
+    </Reveal>
   );
 }

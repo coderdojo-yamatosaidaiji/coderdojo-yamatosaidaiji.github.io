@@ -40,6 +40,98 @@
   --animate-pixel-hop: pixel-hop 1.2s steps(1, end) infinite;
 }
 
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mv-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* 見出しの1文字ずつに rotate の inline transform があるので translate で動かす */
+@keyframes mv-char-drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.5em;
+  }
+}
+
+@keyframes mv-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mv-drift {
+  to {
+    transform: translateY(6rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-fade {
+    animation: mv-fade-in 0.8s var(--ease-out-expo) var(--mv-delay, 0ms) both;
+  }
+
+  .mv-char {
+    animation: mv-char-drop 0.4s steps(4, end)
+      calc(250ms + var(--char-index, 0) * 70ms) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .mv {
+      view-timeline-name: --mv;
+      animation: mv-out linear both;
+      animation-timeline: --mv;
+      animation-range: exit 0% exit 50%;
+    }
+
+    /* view() だと overflow-hidden の .mv がスクロール元になるので、名前付きの --mv を使う */
+    .mv-drift {
+      animation: mv-drift linear both;
+      animation-timeline: --mv;
+      animation-range: exit;
+    }
+  }
+}
+
+/* data-revealed は useScrollAnimation が一度だけ付け、そのあとは外さない */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-up {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-up:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  /* none だと inset() と補間されず一瞬で切り替わるので inset(0) を明示 */
+  .reveal .reveal-wipe {
+    clip-path: inset(0);
+    transition: clip-path 0.8s var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  .reveal:not([data-revealed]) .reveal-wipe {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .reveal:not([data-revealed]) .reveal-char {
+    opacity: 0;
+  }
+
+  .reveal[data-revealed] .reveal-char {
+    transition: opacity 0s
+      calc(var(--reveal-delay, 0ms) + 200ms + var(--char-index, 0) * 60ms);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

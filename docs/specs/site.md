@@ -35,7 +35,7 @@
 | `main-visual` | — | — | — | `MainVisualSection` | `SITE_INFO` |
 | `about` | CoderDojoとは | ABOUT | CoderDojoとは | `AboutSection` | コンポーネントに直接 |
 | `activities` | 活動内容 | ACTIVITIES | 活動内容 | `ActivitiesSection` | `ACTIVITY_FEATURES`・`FAQ_ITEMS` |
-| `works` | 作品紹介 | WORKS | 生徒さんの作品 | `WorksSection` | `WORKS`（先頭3件） |
+| `works` | 作品紹介 | WORKS | みんなの作品 | `WorksSection` | `WORKS`（先頭3件） |
 | `blog` | お知らせ | NEWS | お知らせ | `BlogSection` | microCMS（[下](#お知らせmicrocms)） |
 | `access` | アクセス | ACCESS | アクセス・開催情報 | `AccessSection` | `ACCESS_INFO` |
 

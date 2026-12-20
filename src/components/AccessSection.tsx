@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ACCESS_INFO } from "@/constants/access";
 import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
 import { BUTTON_PRIMARY, CARD } from "@/lib/styles";
 
 export default function AccessSection() {
@@ -9,7 +10,7 @@ export default function AccessSection() {
       <SectionHeading en="ACCESS" ja="アクセス・開催情報" />
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
-        <div>
+        <Reveal>
           <dl className={`${CARD} divide-y-2 divide-ink`}>
             <InfoRow label="会場">{ACCESS_INFO.venue}</InfoRow>
             <InfoRow label="開催日程">
@@ -32,9 +33,9 @@ export default function AccessSection() {
           >
             connpassで申し込む →
           </a>
-        </div>
+        </Reveal>
 
-        <div className={`${CARD} min-h-80 overflow-hidden`}>
+        <Reveal className={`${CARD} min-h-80 overflow-hidden`}>
           <iframe
             title="会場周辺の地図"
             src={ACCESS_INFO.mapUrl}
@@ -45,7 +46,7 @@ export default function AccessSection() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
-        </div>
+        </Reveal>
       </div>
     </>
   );

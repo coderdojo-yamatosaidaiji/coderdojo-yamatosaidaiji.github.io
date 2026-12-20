@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
+import MainVisualSection from "@/components/MainVisualSection";
 import { Section } from "@/components/Section";
 import AboutSection from "@/components/AboutSection";
 import ActivitiesSection from "@/components/ActivitiesSection";
@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full">
       <Header />
-      <HeroSection />
+      <MainVisualSection />
 
       <Section id={SECTION_IDS.about} className={SECTION_PADDING}>
         <AboutSection />
