@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { SITE_INFO } from "@/constants/site";
 import { SECTION_IDS } from "@/constants/sectionIds";
 
@@ -23,10 +24,10 @@ export default function MainVisualSection() {
   return (
     <section
       id={SECTION_IDS.mainVisual}
-      className="relative flex min-h-[calc(100svh-4.125rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-32 sm:px-8"
+      className="mv relative flex min-h-[calc(100svh-4.125rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-32 sm:px-8"
     >
-      <div className="w-fit">
-        <p className="mb-3 font-dot text-base leading-[1.5] tracking-normal sm:mb-4">
+      <div className="mv-drift w-fit">
+        <p className="mv-fade mb-3 font-dot text-base leading-[1.5] tracking-normal sm:mb-4">
           {SITE_INFO.title}
         </p>
 
@@ -38,11 +39,14 @@ export default function MainVisualSection() {
             <span
               key={i}
               aria-hidden="true"
-              className={`dot-bold relative inline-block ${sparkle ? "mr-[0.3em]" : ""}`}
-              style={{
-                fontSize: `max(${size}em, 14px)`,
-                transform: `rotate(${rotate}deg)`,
-              }}
+              className={`mv-char dot-bold relative inline-block ${sparkle ? "mr-[0.3em]" : ""}`}
+              style={
+                {
+                  fontSize: `max(${size}em, 14px)`,
+                  transform: `rotate(${rotate}deg)`,
+                  "--char-index": i,
+                } as CSSProperties
+              }
             >
               {char}
               {sparkle && (
@@ -55,7 +59,7 @@ export default function MainVisualSection() {
           ))}
         </h1>
 
-        <p className="mt-6 text-base leading-[2] font-bold [word-break:auto-phrase] sm:mt-8 sm:ml-auto sm:w-fit sm:text-lg md:text-xl">
+        <p className="mv-fade mt-6 text-base [--mv-delay:1100ms] leading-[2] font-bold [word-break:auto-phrase] sm:mt-8 sm:ml-auto sm:w-fit sm:text-lg md:text-xl">
           モノづくりが好きな子どもたちが集まる
           <br className="hidden sm:inline" />
           奈良県大和西大寺のコミュニティ
@@ -64,7 +68,7 @@ export default function MainVisualSection() {
 
       <a
         href={`#${SECTION_IDS.about}`}
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center font-dot text-base leading-[1.5] tracking-normal text-ink no-underline"
+        className="mv-fade absolute bottom-8 left-1/2 [--mv-delay:1500ms] flex -translate-x-1/2 flex-col items-center font-dot text-base leading-[1.5] tracking-normal text-ink no-underline"
       >
         SCROLL
         <span aria-hidden="true" className="motion-safe:animate-pixel-hop">

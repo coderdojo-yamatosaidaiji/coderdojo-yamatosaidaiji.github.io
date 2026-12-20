@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { WORKS } from "@/constants/works";
 import WorkCard from "@/components/WorkCard";
 import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
 import { BUTTON_SECONDARY } from "@/lib/styles";
 
 const PREVIEW_COUNT = 3;
@@ -17,11 +18,11 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <div className="mt-14 text-center">
+      <Reveal className="mt-14 text-center">
         <Link href="/works" className={`${BUTTON_SECONDARY} shadow-brand`}>
           すべて見る →
         </Link>
-      </div>
+      </Reveal>
     </>
   );
 }
