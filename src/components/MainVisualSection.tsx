@@ -21,6 +21,8 @@ const HEADING_CHARS: {
   { char: "？", size: 2.2, rotate: 12, sparkle: true },
 ];
 
+const LABEL_CHARS = [..."CODERDOJO YAMATO_SAIDAIJI"];
+
 export default function MainVisualSection() {
   return (
     <section
@@ -29,14 +31,37 @@ export default function MainVisualSection() {
     >
       <PixelBackground />
 
-      <div data-pixel-avoid className="mv-drift relative w-fit">
-        <p className="mv-fade mb-3 font-dot text-base leading-[1.5] tracking-normal sm:mb-4">
-          {SITE_INFO.title}
+      <div
+        data-pixel-avoid
+        className="mv-drift relative w-fit [--mv-base:calc((100vw_-_2rem)/14.5)] sm:[--mv-base:min(calc((100vw_-_4rem)/14.5),96px)]"
+      >
+        {/* 見出しは下揃えで「今日」の上が空くので負の余白で寄せる。md 未満はラベルが「つ」、390px 未満は「？」の上まで届くので浅くする */}
+        <p className="mb-[calc(var(--mv-base)*-0.5)] flex w-fit items-center gap-[0.5em] text-base leading-[1.5] whitespace-nowrap dot-bold tracking-[0.0625em] max-[389px]:mb-2 md:mb-[calc(var(--mv-base)*-0.8)]">
+          <span aria-hidden="true" className="text-brand">
+            &gt;
+          </span>
+          <span className="sr-only">{SITE_INFO.title}</span>
+          <span aria-hidden="true">
+            {LABEL_CHARS.map((char, i) => (
+              <span
+                key={i}
+                className="mv-type"
+                style={{ "--char-index": i } as CSSProperties}
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+          <span
+            aria-hidden="true"
+            className="mv-cursor inline-block h-[1.125em] w-[0.5em] bg-current"
+            style={{ "--char-index": LABEL_CHARS.length } as CSSProperties}
+          />
         </p>
 
         <h1
           aria-label="今日は、なにつくる？"
-          className="flex items-end gap-[0.06em] leading-none whitespace-nowrap text-brand text-[length:calc((100vw-2rem)/14.5)] sm:text-[length:min(calc((100vw-4rem)/14.5),96px)]"
+          className="flex items-end gap-[0.06em] leading-none whitespace-nowrap text-brand text-[length:var(--mv-base)]"
         >
           {HEADING_CHARS.map(({ char, size, rotate = 0, sparkle }, i) => (
             <span

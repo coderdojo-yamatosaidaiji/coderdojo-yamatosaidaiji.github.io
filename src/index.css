@@ -70,6 +70,18 @@
   }
 }
 
+@keyframes mv-type-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes mv-out {
   to {
     opacity: 0;
@@ -90,6 +102,22 @@
   .mv-char {
     animation: mv-char-drop 0.4s steps(4, end)
       calc(250ms + var(--char-index, 0) * 70ms) both;
+  }
+
+  .mv-type,
+  .mv-cursor {
+    --mv-type-delay: calc(150ms + var(--char-index, 0) * 45ms);
+  }
+
+  .mv-type {
+    animation: mv-type-in 0s var(--mv-type-delay) both;
+  }
+
+  /* 打ち終わるまで隠し、そのあと点滅させる */
+  .mv-cursor {
+    animation:
+      mv-type-in 0s var(--mv-type-delay) both,
+      cursor-blink 1s steps(1, end) var(--mv-type-delay) infinite;
   }
 
   @supports (animation-timeline: view()) {
