@@ -1,36 +1,43 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { NAV_ITEMS } from "@/constants/nav";
-import { SITE_INFO } from "@/constants/site";
+import { SITE_INFO, EXTERNAL_LINKS } from "@/constants/site";
+
+// 高さ 4.125rem（h-16 + 下線2px）は HeroSection でも使用
+
+const CTA_CLASS =
+  "items-center justify-center border-2 border-ink bg-brand px-4 py-1.5 text-sm font-bold text-white no-underline shadow-hard-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-x-px hover:-translate-y-px hover:shadow-hard-md";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [, navigate] = useLocation();
 
   const handleNavClick = (href: string) => {
     setIsMenuOpen(false);
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
+      return;
     }
+    navigate(`/${href}`);
   };
 
   return (
-    <header className="sticky top-0 z-100 bg-white border-b-2 border-[#1A1A1A] shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-      <div className="w-full mx-auto px-[clamp(1rem,4vw,2rem)]">
-        <div className="flex justify-between items-center py-4">
-          {/* Logo */}
+    <header className="sticky top-0 z-100 border-b-2 border-ink bg-white">
+      <div className="mx-auto w-full px-[clamp(1rem,4vw,2rem)]">
+        <div className="flex h-16 items-center justify-between gap-4">
           <a
             href="/"
-            className="flex items-center gap-2 no-underline text-[#1A1A1A] font-bold text-xl font-['Space_Grotesk',sans-serif]"
+            className="flex items-center gap-2 text-lg font-bold text-ink no-underline"
           >
-            <div className="w-8 h-8 bg-[#0097FF] border-2 border-[#1A1A1A] flex items-center justify-center text-[#FFE135] font-bold text-xl shadow-[2px_2px_0px_#1A1A1A]">
+            <span className="flex size-8 items-center justify-center border-2 border-ink bg-brand font-dot text-base tracking-normal text-white shadow-hard-sm">
               &lt;/&gt;
-            </div>
-            <span>{SITE_INFO.title}</span>
+            </span>
+            <span className="whitespace-nowrap">{SITE_INFO.title}</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex">
-            <ul className="flex gap-8 list-none">
+          <nav className="hidden lg:flex">
+            <ul className="flex gap-7">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a
@@ -39,7 +46,7 @@ export default function Header() {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className="text-[#1A1A1A] font-medium text-[0.95rem] transition-colors duration-150 ease-out cursor-pointer hover:text-[#0097FF]"
+                    className="text-sm font-bold text-ink transition-colors duration-150 hover:text-brand"
                   >
                     {item.label}
                   </a>
@@ -48,40 +55,42 @@ export default function Header() {
             </ul>
           </nav>
 
-          {/* CTA Button */}
-          <a
-            href="https://coderdojo.connpass.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block py-2 px-4 bg-[#0097FF] text-white border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] font-semibold text-sm cursor-pointer transition-all duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] no-underline font-['Noto_Sans_JP',sans-serif] hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0px_#1A1A1A]"
-          >
-            参加申し込み →
-          </a>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden bg-white border-2 border-[#1A1A1A] cursor-pointer p-2 shadow-[2px_2px_0px_#1A1A1A] transition-all duration-150 ease-out hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0px_#1A1A1A]"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#1A1A1A"
-              strokeWidth="2"
+          <div className="flex items-center gap-3">
+            <a
+              href={EXTERNAL_LINKS.connpass}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden sm:inline-flex ${CTA_CLASS}`}
             >
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
+              参加申し込み →
+            </a>
+
+            <button
+              type="button"
+              aria-label="メニュー"
+              aria-expanded={isMenuOpen}
+              className="border-2 border-ink bg-white p-1.5 shadow-hard-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-x-px hover:-translate-y-px hover:shadow-hard-md lg:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="block pb-4 border-t-2 border-[#1A1A1A]">
-            <ul className="list-none">
+          <nav className="border-t-2 border-ink pb-4 lg:hidden">
+            <ul>
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a
@@ -90,7 +99,7 @@ export default function Header() {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className="block py-3 text-[#1A1A1A] font-medium border-b border-[#E5E7EB] cursor-pointer"
+                    className="block border-b border-ink/15 py-3 font-bold text-ink"
                   >
                     {item.label}
                   </a>
@@ -98,10 +107,10 @@ export default function Header() {
               ))}
               <li className="mt-4">
                 <a
-                  href="https://coderdojo.connpass.com/"
+                  href={EXTERNAL_LINKS.connpass}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block py-3 px-4 bg-[#0097FF] text-white border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] font-semibold text-center no-underline"
+                  className={`flex w-full py-3 text-base ${CTA_CLASS}`}
                 >
                   参加申し込み →
                 </a>

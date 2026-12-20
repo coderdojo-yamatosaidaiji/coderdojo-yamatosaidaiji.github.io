@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import { Section } from "@/components/Section";
@@ -9,35 +10,41 @@ import AccessSection from "@/components/AccessSection";
 import Footer from "@/components/Footer";
 import { SECTION_IDS } from "@/constants/sectionIds";
 
+const SECTION_PADDING = "py-24 md:py-32";
+
 export default function Home() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <div className="min-h-screen w-full">
       <Header />
       <HeroSection />
 
-      <Section id={SECTION_IDS.about} bg="bg-[#FAF7F2]" className="py-20">
+      <Section id={SECTION_IDS.about} className={SECTION_PADDING}>
         <AboutSection />
       </Section>
 
-      <Section id={SECTION_IDS.activities} bg="bg-white" className="py-20">
+      <Section id={SECTION_IDS.activities} className={SECTION_PADDING}>
         <ActivitiesSection />
       </Section>
 
-      <Section id={SECTION_IDS.works} bg="bg-[#FAF7F2]" className="py-20">
+      <Section id={SECTION_IDS.works} bg="bg-ink" className={SECTION_PADDING}>
         <WorksSection />
       </Section>
 
-      <Section id={SECTION_IDS.blog} bg="bg-[#EAECF2]">
+      <Section id={SECTION_IDS.blog} className={SECTION_PADDING}>
         <BlogSection />
       </Section>
 
-      <Section id={SECTION_IDS.access} bg="bg-[#FAF7F2]" className="py-20">
+      <Section id={SECTION_IDS.access} className={SECTION_PADDING}>
         <AccessSection />
       </Section>
 
-      <Section bg="bg-[#1A1A1A]" className="py-20">
-        <Footer />
-      </Section>
+      <Footer />
     </div>
   );
 }

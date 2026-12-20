@@ -1,67 +1,76 @@
-import { HERO_IMAGE, SITE_INFO } from "@/constants/site";
+import { SITE_INFO } from "@/constants/site";
 import { SECTION_IDS } from "@/constants/sectionIds";
+
+const HEADING_CHARS: {
+  char: string;
+  size: number;
+  rotate?: number;
+  sparkle?: boolean;
+}[] = [
+  { char: "今", size: 1.3 },
+  { char: "日", size: 1.3 },
+  { char: "は", size: 0.55 },
+  { char: "、", size: 0.55 },
+  { char: "な", size: 0.9 },
+  { char: "に", size: 0.9 },
+  { char: "つ", size: 1.6 },
+  { char: "く", size: 1.6 },
+  { char: "る", size: 1.6 },
+  { char: "？", size: 2.2, rotate: 12, sparkle: true },
+];
 
 export default function HeroSection() {
   return (
     <section
       id={SECTION_IDS.hero}
-      className="relative h-[70vh] min-h-150 flex items-center justify-center overflow-hidden"
+      className="relative flex min-h-[calc(100svh-4.125rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-32 sm:px-8"
     >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-      />
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40" />
-
-      {/* Content */}
-      <div className="relative z-10 text-center text-white max-w-200 p-8">
-        {/* Location Badge */}
-        <div className="inline-block py-2 px-4 bg-[#FFE135] text-[#1A1A1A] font-bold text-sm border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] mb-8 font-['Space_Grotesk',sans-serif] uppercase tracking-wider">
-          {SITE_INFO.location} — Since {SITE_INFO.founded}
-        </div>
-
-        {/* Main Heading */}
-        <h1 className="text-[clamp(2.5rem,8vw,4.5rem)] font-bold leading-[1.1] mb-6 font-['Space_Grotesk',sans-serif] [text-shadow:2px_2px_4px_rgba(0,0,0,0.3)]">
-          コードで、
-          <br />
-          世界を変えよう。
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-lg leading-[1.8] mb-8 font-['Noto_Sans_JP',sans-serif] [text-shadow:1px_1px_2px_rgba(0,0,0,0.3)]">
-          モノづくりが好きな子どもたちが集まる、
-          <br />
-          奈良・大和西大寺のコミュニティ
+      <div className="w-fit">
+        <p className="mb-3 font-dot text-base leading-[1.5] tracking-normal sm:mb-4">
+          {SITE_INFO.title}
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex gap-4 justify-center flex-wrap">
-          <a
-            href="https://coderdojo.connpass.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block py-4 px-8 bg-[#FFE135] text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] font-bold text-base cursor-pointer transition-all duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] no-underline font-['Noto_Sans_JP',sans-serif] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1A1A1A]"
-          >
-            次回のイベントに参加する →
-          </a>
+        <h1
+          aria-label="今日は、なにつくる？"
+          className="flex items-end gap-[0.06em] leading-none whitespace-nowrap text-brand text-[length:calc((100vw-2rem)/14.5)] sm:text-[length:min(calc((100vw-4rem)/14.5),96px)]"
+        >
+          {HEADING_CHARS.map(({ char, size, rotate = 0, sparkle }, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className={`dot-bold relative inline-block ${sparkle ? "mr-[0.3em]" : ""}`}
+              style={{
+                fontSize: `max(${size}em, 14px)`,
+                transform: `rotate(${rotate}deg)`,
+              }}
+            >
+              {char}
+              {sparkle && (
+                <>
+                  <span className="absolute top-[0.02em] right-[-0.18em] size-[0.125em] bg-current" />
+                  <span className="absolute top-[0.2em] right-[-0.3em] size-[0.0625em] bg-current" />
+                </>
+              )}
+            </span>
+          ))}
+        </h1>
 
-          <a
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              document
-                .querySelector("#about")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="inline-block py-4 px-8 bg-transparent text-white border-2 border-white shadow-[3px_3px_0px_rgba(0,0,0,0.3)] font-bold text-base cursor-pointer transition-all duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] no-underline font-['Noto_Sans_JP',sans-serif] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_rgba(0,0,0,0.3)] hover:bg-white/10"
-          >
-            詳しく見る
-          </a>
-        </div>
+        <p className="mt-6 text-base leading-[2] font-bold [word-break:auto-phrase] sm:mt-8 sm:ml-auto sm:w-fit sm:text-lg md:text-xl">
+          モノづくりが好きな子どもたちが集まる
+          <br className="hidden sm:inline" />
+          奈良県大和西大寺のコミュニティ
+        </p>
       </div>
+
+      <a
+        href={`#${SECTION_IDS.about}`}
+        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center font-dot text-base leading-[1.5] tracking-normal text-ink no-underline"
+      >
+        SCROLL
+        <span aria-hidden="true" className="motion-safe:animate-pixel-hop">
+          ▼
+        </span>
+      </a>
     </section>
   );
 }
