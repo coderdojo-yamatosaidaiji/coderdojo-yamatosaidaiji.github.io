@@ -87,38 +87,38 @@ export default function Header() {
             </button>
           </div>
         </div>
+      </div>
 
-        {isMenuOpen && (
-          <nav className="border-t-2 border-ink pb-4 lg:hidden">
-            <ul>
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }}
-                    className="block border-b border-ink/15 py-3 font-bold text-ink"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-              <li className="mt-4">
+      {isMenuOpen && (
+        <nav className="absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto border-y-2 border-ink bg-white px-[clamp(1rem,4vw,2rem)] pb-4 lg:hidden">
+          <ul>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
                 <a
-                  href={EXTERNAL_LINKS.connpass}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex w-full py-3 text-base ${CTA_CLASS}`}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.href);
+                  }}
+                  className="block border-b border-ink/15 py-3 font-bold text-ink"
                 >
-                  参加申し込み →
+                  {item.label}
                 </a>
               </li>
-            </ul>
-          </nav>
-        )}
-      </div>
+            ))}
+            <li className="mt-4">
+              <a
+                href={EXTERNAL_LINKS.connpass}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex w-full py-3 text-base ${CTA_CLASS}`}
+              >
+                参加申し込み →
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
