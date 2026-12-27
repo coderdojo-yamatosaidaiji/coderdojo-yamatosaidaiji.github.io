@@ -1,3 +1,4 @@
+import type { MicroCMSQuery } from "@/lib/microcms";
 import type { MicroCMSImage, MicroCMSListContent } from "@/types/microcms";
 
 // microCMSの「ブログ」APIのスキーマは未確定のため、
@@ -15,3 +16,8 @@ export interface BlogPost extends MicroCMSListContent {
 
 // microCMS上のAPIエンドポイント名（仮）
 export const BLOG_ENDPOINT = "blogs";
+
+export const LATEST_POSTS_QUERY: MicroCMSQuery = {
+  limit: 3,
+  orders: "-publishedAt",
+};

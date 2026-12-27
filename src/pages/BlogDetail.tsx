@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import { Link, useParams } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
 import { Section } from "@/components/Section";
 import { RichContent } from "@/components/RichContent";
 import { useMicroCMSItem } from "@/hooks/useMicroCMS";
 import { BLOG_ENDPOINT, type BlogPost } from "@/types/blog";
 import { BLOG_POSTS } from "@/constants/blog";
 import { formatDate } from "@/lib/date";
+import { toPlainText } from "@/lib/text";
 import { SECTION_IDS } from "@/constants/sectionIds";
 import { BACK_LINK, CARD, TAG } from "@/lib/styles";
 
@@ -29,6 +31,15 @@ export default function BlogDetail() {
 
   return (
     <div className="min-h-screen w-full">
+      {post && (
+        <PageMeta
+          title={post.title}
+          description={post.excerpt || toPlainText(post.content, 120)}
+          path={`/blog/${post.id}`}
+          image={post.eyecatch?.url}
+          type="article"
+        />
+      )}
       <Header />
 
       <Section className="py-16 md:py-24">

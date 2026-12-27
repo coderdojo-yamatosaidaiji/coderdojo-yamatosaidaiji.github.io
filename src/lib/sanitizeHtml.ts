@@ -1,4 +1,4 @@
-import DOMPurify from "dompurify";
+import DOMPurify from "isomorphic-dompurify";
 
 // microCMSのリッチエディタは target="_blank" 付きリンクを出力しうるが、
 // DOMPurifyはデフォルトでtarget属性を除去するため明示的に許可する。
