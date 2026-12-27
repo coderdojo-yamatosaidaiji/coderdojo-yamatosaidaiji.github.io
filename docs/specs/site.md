@@ -75,7 +75,7 @@ flowchart TD
 | FAQ | `src/constants/faq.ts` | |
 | 作品 | `src/constants/works.ts` の `WORKS` | 今は0件で、トップと `/works` に「準備中」と出す（`src/components/WorksComingSoon.tsx`）。`WORKS` に足すと一覧に切り替わる |
 | お知らせ | microCMS の `blogs` | 2026-12-20 の時点で記事は0件。取れないときは `src/constants/blog.ts` のサンプル記事（これも仮） |
-| 開催情報・地図 | `src/constants/access.ts` | 地図は Google マップの埋め込み。埋め込みの URL は仮のものらしく、地図が出ないことがある |
+| 開催情報・地図 | `src/constants/access.ts` | 会場は開催回によって変わることがあるので、connpass で確認するよう上に大きく出す。いつもの会場が変わったら、`venue`・`venueDetail`・`mapUrl` をまとめて直す。`mapUrl` は Google マップの「共有 → 地図を埋め込む」で出る `src` の URL |
 
 ## お知らせ（microCMS）
 

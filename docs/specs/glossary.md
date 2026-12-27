@@ -25,5 +25,5 @@
 | 作品 | 子どもたちの作品。トップに3件、`/works` に全件。画面の見出しは「WORKS／みんなの作品」、メニューは「作品紹介」 | `WORKS` / `WorkCard` |
 | お知らせ | microCMS のブログ記事。画面の見出しは「NEWS／お知らせ」、セクションの id は `blog` | `BlogPost` / `BLOG_ENDPOINT`（`blogs`） |
 | サンプル記事 | microCMS から取れなかったときに代わりに出すお知らせ3件 | `BLOG_POSTS`（`src/constants/blog.ts`） |
-| 開催情報 | 会場・開催日程・参加費・対象年齢 | `ACCESS_INFO` |
+| 開催情報 | 会場・開催日程・申し込み・参加費・対象年齢 | `ACCESS_INFO` |
 | 押せる見た目 | 太い枠とずらした影を持ち、ホバーで浮く部品（ボタン・カード） | `PRESSABLE`（`src/lib/styles.ts`） |

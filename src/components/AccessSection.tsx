@@ -2,28 +2,49 @@ import type { ReactNode } from "react";
 import { ACCESS_INFO } from "@/constants/access";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
-import { BUTTON_PRIMARY, CARD } from "@/lib/styles";
+import { BUTTON_PRIMARY } from "@/lib/styles";
 
 export default function AccessSection() {
   return (
     <>
       <SectionHeading en="ACCESS" ja="アクセス・開催情報" />
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+      <Reveal
+        as="p"
+        className="mb-12 text-xl leading-[1.8] font-bold [word-break:auto-phrase] md:text-[28px]"
+      >
+        {ACCESS_INFO.notice}
+        <span className="text-brand">{ACCESS_INFO.noticeAction}</span>
+      </Reveal>
+
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
+        <Reveal as="dl" className="divide-y divide-ink/20 border-y-2 border-ink">
+          <InfoRow label="会場" details={ACCESS_INFO.venueDetail}>
+            {ACCESS_INFO.venue}
+          </InfoRow>
+          <InfoRow label="開催日程" details={ACCESS_INFO.scheduleDetail}>
+            {ACCESS_INFO.schedule}
+          </InfoRow>
+          <InfoRow label="申し込み" details={ACCESS_INFO.applicationDetail}>
+            {ACCESS_INFO.application}
+          </InfoRow>
+          <InfoRow label="参加費">
+            <span className="text-brand">{ACCESS_INFO.fee}</span>
+          </InfoRow>
+          <InfoRow label="対象年齢" details={ACCESS_INFO.targetAgeDetail}>
+            {ACCESS_INFO.targetAge}
+          </InfoRow>
+        </Reveal>
+
         <Reveal>
-          <dl className={`${CARD} divide-y-2 divide-ink`}>
-            <InfoRow label="会場">{ACCESS_INFO.venue}</InfoRow>
-            <InfoRow label="開催日程">
-              {ACCESS_INFO.schedule}
-              <p className="mt-1 text-sm leading-[1.8] font-medium text-ink-soft [word-break:auto-phrase]">
-                {ACCESS_INFO.scheduleDetail}
-              </p>
-            </InfoRow>
-            <InfoRow label="参加費">
-              <span className="text-brand">{ACCESS_INFO.fee}</span>
-            </InfoRow>
-            <InfoRow label="対象年齢">{ACCESS_INFO.targetAge}</InfoRow>
-          </dl>
+          <iframe
+            title="会場の地図"
+            src={ACCESS_INFO.mapUrl}
+            className="block h-80 w-full border-2 border-ink md:h-120"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
 
           <a
             href={ACCESS_INFO.connpassUrl}
@@ -31,21 +52,8 @@ export default function AccessSection() {
             rel="noopener noreferrer"
             className={`${BUTTON_PRIMARY} mt-8 w-full py-4`}
           >
-            connpassで申し込む →
+            connpassで確認・申し込む →
           </a>
-        </Reveal>
-
-        <Reveal className={`${CARD} min-h-80 overflow-hidden`}>
-          <iframe
-            title="会場周辺の地図"
-            src={ACCESS_INFO.mapUrl}
-            width="100%"
-            height="100%"
-            className="block h-full min-h-80 border-0"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
         </Reveal>
       </div>
     </>
@@ -54,15 +62,27 @@ export default function AccessSection() {
 
 function InfoRow({
   label,
+  details = [],
   children,
 }: {
   label: string;
+  details?: string[];
   children: ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[5.5em_1fr] gap-4 p-5">
+    <div className="grid gap-x-4 gap-y-1 py-6 lg:grid-cols-[6em_1fr]">
       <dt className="text-sm leading-[1.8] font-bold text-ink-soft">{label}</dt>
-      <dd className="font-bold">{children}</dd>
+      <dd className="text-lg leading-[1.6] font-bold [word-break:auto-phrase]">
+        {children}
+        {details.map((detail) => (
+          <p
+            key={detail}
+            className="mt-2 text-sm leading-[1.8] font-medium text-ink-soft"
+          >
+            {detail}
+          </p>
+        ))}
+      </dd>
     </div>
   );
 }
