@@ -8,6 +8,7 @@ import WorksSection from "@/components/WorksSection";
 import BlogSection from "@/components/BlogSection";
 import AccessSection from "@/components/AccessSection";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
 import { SECTION_IDS } from "@/constants/sectionIds";
 
 const SECTION_PADDING = "py-24 md:py-32";
@@ -21,6 +22,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full">
+      <PageMeta path="/" />
       <Header />
       <MainVisualSection />
 

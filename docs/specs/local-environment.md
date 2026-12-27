@@ -18,7 +18,7 @@
 
 ## 必要なもの
 
-- Node 22（手元は v22.23.4）と pnpm 10。バージョンを固定するファイル（`.nvmrc` など）は無い。
+- Node 22 と pnpm 10。Node のバージョンは `.node-version` で固定している。
 - 環境変数はリポジトリのルートの `.env.local` に置く（`.gitignore` 済み）。
 
 | 変数 | 内容 |
@@ -34,24 +34,39 @@
 | --- | --- |
 | `pnpm install` | 依存を入れる |
 | `pnpm dev` | 開発サーバー（Vite。既定は `localhost:5173`） |
-| `pnpm build` | `tsc -b` で型を確かめてから `dist/` にビルドする |
+| `pnpm build` | `tsc -b` で型を確かめてから `dist/` にビルドし、各ページを事前に HTML にする（[`site.md`](./site.md) の「事前の HTML 化」） |
 | `pnpm lint` | ESLint |
 | `pnpm preview` | `dist/` を手元で配る |
-| `pnpm run deploy` | ビルドしてから `wrangler deploy` |
+| `pnpm run deploy` | ビルドしてから `wrangler deploy`（Cloudflare に出す。本番の GitHub Pages には出ない） |
 
 - **`pnpm deploy` と打たない**。pnpm 自体の `deploy` コマンド（workspace 用）が動き、`package.json` のスクリプトは動かない。必ず `pnpm run deploy`。
-- テストと CI は無い。変更を確かめるのは `pnpm build` と `pnpm lint`、それと画面を開いて見ること。
+- テストは無い。CI はデプロイのときだけ動く。変更を確かめるのは `pnpm build` と `pnpm lint`、それと画面を開いて見ること。
 
-## デプロイ（Cloudflare Workers）
+## デプロイ（GitHub Pages）
 
-本番もプレビューも、Cloudflare Workers Builds が GitHub から自動でビルドして出す。PR ごとにプレビューの URL ができる。手元からは `pnpm run deploy` でも出せる。
+本番は `https://coderdojo-yamatosaidaiji.github.io/`。`.github/workflows/deploy.yml` がビルドして出す。URL の正本は `src/constants/site.ts` の `SITE_INFO.url`。
 
-- Build command は Cloudflare 側で `pnpm run build` に設定してある（本番・プレビューとも。PR #3）。`wrangler.jsonc` があると Cloudflare が設定を自動で作らないので、この設定が要る。
+```mermaid
+flowchart LR
+  A[main に push] --> D[GitHub Actions]
+  B[microCMS で記事を公開] -- "Webhook（イベント名 microcms）" --> D
+  C[Actions の画面から手動実行] --> D
+  D --> E[pnpm lint・pnpm build] --> F[GitHub Pages]
+```
 
-設定は `wrangler.jsonc`。Worker 名は `coderdojo-yamatosaidaiji`。
+- 動くのは `coderdojo-yamatosaidaiji/coderdojo-yamatosaidaiji.github.io` だけ。ほかのリポジトリではスキップする。
+- リポジトリの設定で、次の2つが要る。
+  - Settings → Pages の Source を「GitHub Actions」にする。
+  - Settings → Secrets and variables → Actions に `VITE_MICROCMS_SERVICE_DOMAIN` と `VITE_MICROCMS_API_KEY` を入れる。無いとサンプル記事が本番に出るので、デプロイを失敗させている。
+- GitHub Pages は `/works` に `works.html` を返す（末尾の `/` は付かない）。無いパスには `404.html` を HTTP 404 で返す。
 
-- Worker のコードは無く、`dist/` を静的アセットとして配るだけ。
-- `assets.not_found_handling: "single-page-application"`：無いパスには `index.html` を返す。`/works` や `/blog/:id` を直接開いても表示できるのはこのため。代わりに、存在しないパスも HTTP 200 で返り、404 の画面は React が出す。
+### プレビュー（Cloudflare Workers）
+
+PR ごとのプレビューは Cloudflare Workers Builds が出す。設定は `wrangler.jsonc`、Worker 名は `coderdojo-yamatosaidaiji`。
+
+- Build command は Cloudflare 側で `pnpm run build` に設定してある（PR #3）。`wrangler.jsonc` があると Cloudflare が設定を自動で作らないので、この設定が要る。
+- `assets.not_found_handling: "404-page"`：GitHub Pages と同じく、無いパスには `404.html` を HTTP 404 で返す。
 - `previews: {}`：ブランチごとのプレビュー（`npx wrangler preview`）に必要。中身は空でよい。
-- `observability.enabled: true`：Workers のログを有効にしている。
-- `VITE_` の環境変数は**ビルドした時点で JS に埋め込まれる**。ビルドする場所に置く（手元なら `.env.local`、Workers Builds ならビルド用の変数）。Worker が動くときの変数に入れても効かない。
+- `workers.dev` の URL にも同じサイトが出るが、`canonical` は GitHub Pages の URL を指す。
+
+`VITE_` の環境変数は**ビルドした時点で JS に埋め込まれる**。ビルドする場所に置く（手元なら `.env.local`、GitHub Actions なら Secrets、Workers Builds ならビルド用の変数）。

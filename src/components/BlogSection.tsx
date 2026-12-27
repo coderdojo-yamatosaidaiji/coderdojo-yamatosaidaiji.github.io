@@ -2,14 +2,18 @@ import { BlogCard } from "@/components/BlogCard";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import { useMicroCMS } from "@/hooks/useMicroCMS";
-import { BLOG_ENDPOINT, type BlogPost } from "@/types/blog";
+import {
+  BLOG_ENDPOINT,
+  LATEST_POSTS_QUERY,
+  type BlogPost,
+} from "@/types/blog";
 import { BLOG_POSTS } from "@/constants/blog";
 
 export default function BlogSection() {
-  const { data, loading, error } = useMicroCMS<BlogPost>(BLOG_ENDPOINT, {
-    limit: 3,
-    orders: "-publishedAt",
-  });
+  const { data, loading, error } = useMicroCMS<BlogPost>(
+    BLOG_ENDPOINT,
+    LATEST_POSTS_QUERY
+  );
 
   const posts = data ?? (error ? BLOG_POSTS : []);
   const isInitialLoading = loading && !data;

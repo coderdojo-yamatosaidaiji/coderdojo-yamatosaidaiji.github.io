@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
 import { Section } from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import WorkCard from "@/components/WorkCard";
@@ -16,6 +17,11 @@ export default function Works() {
 
   return (
     <div className="min-h-screen w-full">
+      <PageMeta
+        title="みんなの作品"
+        description="CoderDojo 大和西大寺に参加している子どもたちが作った作品の一覧です。"
+        path="/works"
+      />
       <Header />
 
       <Section className="py-16 md:py-24">

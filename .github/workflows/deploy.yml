@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [microcms]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'coderdojo-yamatosaidaiji/coderdojo-yamatosaidaiji.github.io'
+    runs-on: ubuntu-latest
+    env:
+      VITE_MICROCMS_SERVICE_DOMAIN: ${{ secrets.VITE_MICROCMS_SERVICE_DOMAIN }}
+      VITE_MICROCMS_API_KEY: ${{ secrets.VITE_MICROCMS_API_KEY }}
+    steps:
+      # 無いとサンプル記事が本番に出る
+      - name: Check microCMS secrets
+        run: |
+          : "${VITE_MICROCMS_SERVICE_DOMAIN:?is not set}"
+          : "${VITE_MICROCMS_API_KEY:?is not set}"
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
