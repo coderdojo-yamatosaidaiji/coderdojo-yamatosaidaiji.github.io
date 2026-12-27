@@ -11,7 +11,7 @@ export default function AccessSection() {
 
       <Reveal
         as="p"
-        className="mb-12 text-xl leading-[1.8] font-bold [word-break:auto-phrase] md:text-[28px]"
+        className="mb-10 font-bold [word-break:auto-phrase]"
       >
         {ACCESS_INFO.notice}
         <span className="text-brand">{ACCESS_INFO.noticeAction}</span>
