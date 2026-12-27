@@ -59,6 +59,7 @@ flowchart LR
   - Settings → Pages の Source を「GitHub Actions」にする。
   - Settings → Secrets and variables → Actions に `VITE_MICROCMS_SERVICE_DOMAIN` と `VITE_MICROCMS_API_KEY` を入れる。無いとサンプル記事が本番に出るので、デプロイを失敗させている。
 - GitHub Pages は `/works` に `works.html` を返す（末尾の `/` は付かない）。無いパスには `404.html` を HTTP 404 で返す。
+- Google Search Console の所有権は、`index.html` の `google-site-verification` のタグで確認している。消すと確認が外れる。
 
 ### プレビュー（Cloudflare Workers）
 
