@@ -5,12 +5,12 @@
 | 用語 | 説明 | コード上の名前 |
 | --- | --- | --- |
 | CoderDojo | 子どもがプログラミングなどに取り組む、非営利のコミュニティ。2011年にアイルランドで始まった | — |
-| Dojo | 各地で開かれる CoderDojo の1つ1つ。CoderDojo 大和西大寺もその1つで、2024年に始まった | `DOJO_DATA`（`src/constants/dojo.ts`） |
+| Dojo | 各地で開かれる CoderDojo の1つ1つ。CoderDojo 大和西大寺もその1つで、2024年に始まった | — |
 | チャンピオン | Dojo を立ち上げて運営する人 | — |
 | メンター | 子どもの活動を手伝う大人。教えるのではなく、やりたいことを支える | — |
 | ニンジャ | CoderDojo に参加する子どもの呼び名。サイトでは使わず「子どもたち」と書いている | — |
 | connpass | 開催の案内と申し込みを受け付けるイベント管理サービス。グループ `coderdojo-nara-ikoma` が奈良県内の Dojo の案内をまとめて出している | `EXTERNAL_LINKS.connpass` / `ACCESS_INFO.connpassUrl` |
-| CoderDojo Japan | 日本の CoderDojo の窓口。全国の Dojo の地図を出している | `EXTERNAL_LINKS.coderDojoJapan` / `EXTERNAL_LINKS.coderDojoMap` |
+| CoderDojo Japan | 日本の CoderDojo の窓口。全国の Dojo の地図を出している | `EXTERNAL_LINKS.coderDojoJapan` |
 
 ## サイトの用語
 
