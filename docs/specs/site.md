@@ -11,7 +11,7 @@
 | スタイル | Tailwind CSS v4。設定ファイルは無く、色・影・フォントは `src/index.css` の `@theme` に書く |
 | ルーティング | wouter（`src/App.tsx`） |
 | お知らせの記事 | microCMS。ビルドのときと、ブラウザで開いたときに API を呼ぶ（サーバーは無い） |
-| 配信 | GitHub Pages。PR のプレビューは Cloudflare Workers（[`local-environment.md`](./local-environment.md)） |
+| 配信 | GitHub Pages（[`local-environment.md`](./local-environment.md)） |
 
 ## ページ
 
