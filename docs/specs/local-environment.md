@@ -4,7 +4,7 @@
 
 | remote | リポジトリ | 内容 |
 | --- | --- | --- |
-| `origin` | koshiro00/CoderDojo_YamatoSaidaiji | 今のサイト。PR はここの `main` に出す |
+| `origin` | coderdojo-yamatosaidaiji/coderdojo-yamatosaidaiji.github.io | 今のサイト。PR はここの `main` に出す |
 | `upstream` | Zassou-Syk/CoderDojo_YamatoSaidaiji_arXiv | 元のリポジトリ。取得してある `upstream/main` は、静的な `index.html` だけだった頃（React で作り直す前）で止まっている |
 
 作業ブランチは `main` から切り、`origin` に push して PR を出す。
