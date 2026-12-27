@@ -25,16 +25,28 @@ export default function AboutSection() {
         このグループは、奈良県内の各地域で活動しているCoderDojoの開催案内と申し込みを受け付けるグループです。
       </Reveal>
 
-      <Reveal>
-        <a
-          href={EXTERNAL_LINKS.coderDojoJapan}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={BUTTON_SECONDARY}
-        >
-          CoderDojo Japan公式サイト →
-        </a>
-      </Reveal>
+      <div className="flex w-fit flex-col gap-4">
+        <Reveal>
+          <a
+            href={EXTERNAL_LINKS.connpass}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BUTTON_SECONDARY} w-full`}
+          >
+            奈良県内のCoderDojo →
+          </a>
+        </Reveal>
+        <Reveal>
+          <a
+            href={EXTERNAL_LINKS.coderDojoJapan}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BUTTON_SECONDARY} w-full`}
+          >
+            CoderDojo Japan公式サイト →
+          </a>
+        </Reveal>
+      </div>
     </>
   );
 }
