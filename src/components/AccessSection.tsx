@@ -9,17 +9,20 @@ export default function AccessSection() {
     <>
       <SectionHeading en="ACCESS" ja="アクセス・開催情報" />
 
-      <Reveal
-        as="p"
-        className="mb-10 text-sm leading-[1.8] font-bold [word-break:auto-phrase]"
-      >
-        {ACCESS_INFO.notice}
-        <span className="block text-brand">{ACCESS_INFO.noticeAction}</span>
-      </Reveal>
-
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
         <Reveal as="dl" className="divide-y divide-ink/20 border-y-2 border-ink">
-          <InfoRow label="会場" details={ACCESS_INFO.venueDetail}>
+          <InfoRow
+            label="会場"
+            details={ACCESS_INFO.venueDetail}
+            note={
+              <>
+                {ACCESS_INFO.venueNotice}
+                <span className="block text-brand">
+                  {ACCESS_INFO.venueNoticeAction}
+                </span>
+              </>
+            }
+          >
             {ACCESS_INFO.venue}
           </InfoRow>
           <InfoRow label="開催日程" details={ACCESS_INFO.scheduleDetail}>
@@ -63,10 +66,12 @@ export default function AccessSection() {
 function InfoRow({
   label,
   details = [],
+  note,
   children,
 }: {
   label: string;
   details?: string[];
+  note?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -82,6 +87,7 @@ function InfoRow({
             {detail}
           </p>
         ))}
+        {note && <p className="mt-4 text-sm leading-[1.8]">{note}</p>}
       </dd>
     </div>
   );
