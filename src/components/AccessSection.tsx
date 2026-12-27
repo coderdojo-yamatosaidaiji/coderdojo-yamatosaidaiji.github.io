@@ -17,9 +17,7 @@ export default function AccessSection() {
             note={
               <>
                 {ACCESS_INFO.venueNotice}
-                <span className="block text-brand">
-                  {ACCESS_INFO.venueNoticeAction}
-                </span>
+                <span className="block">{ACCESS_INFO.venueNoticeAction}</span>
               </>
             }
           >
