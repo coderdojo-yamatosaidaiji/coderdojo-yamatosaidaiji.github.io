@@ -37,9 +37,7 @@
 | `pnpm build` | `tsc -b` で型を確かめてから `dist/` にビルドし、各ページを事前に HTML にする（[`site.md`](./site.md) の「事前の HTML 化」） |
 | `pnpm lint` | ESLint |
 | `pnpm preview` | `dist/` を手元で配る |
-| `pnpm run deploy` | ビルドしてから `wrangler deploy`（Cloudflare に出す。本番の GitHub Pages には出ない） |
 
-- **`pnpm deploy` と打たない**。pnpm 自体の `deploy` コマンド（workspace 用）が動き、`package.json` のスクリプトは動かない。必ず `pnpm run deploy`。
 - テストは無い。CI はデプロイのときだけ動く。変更を確かめるのは `pnpm build` と `pnpm lint`、それと画面を開いて見ること。
 
 ## デプロイ（GitHub Pages）
@@ -59,15 +57,7 @@ flowchart LR
   - Settings → Pages の Source を「GitHub Actions」にする。
   - Settings → Secrets and variables → Actions に `VITE_MICROCMS_SERVICE_DOMAIN` と `VITE_MICROCMS_API_KEY` を入れる。無いとサンプル記事が本番に出るので、デプロイを失敗させている。
 - GitHub Pages は `/works` に `works.html` を返す（末尾の `/` は付かない）。無いパスには `404.html` を HTTP 404 で返す。
+- PR ごとのプレビューは無い。以前は Cloudflare Workers で出していたが、2026-12-27 にやめた。
 - Google Search Console の所有権は、`index.html` の `google-site-verification` のタグで確認している。消すと確認が外れる。
 
-### プレビュー（Cloudflare Workers）
-
-PR ごとのプレビューは Cloudflare Workers Builds が出す。設定は `wrangler.jsonc`、Worker 名は `coderdojo-yamatosaidaiji`。
-
-- Build command は Cloudflare 側で `pnpm run build` に設定してある（PR #3）。`wrangler.jsonc` があると Cloudflare が設定を自動で作らないので、この設定が要る。
-- `assets.not_found_handling: "404-page"`：GitHub Pages と同じく、無いパスには `404.html` を HTTP 404 で返す。
-- `previews: {}`：ブランチごとのプレビュー（`npx wrangler preview`）に必要。中身は空でよい。
-- `workers.dev` の URL にも同じサイトが出るが、`canonical` は GitHub Pages の URL を指す。
-
-`VITE_` の環境変数は**ビルドした時点で JS に埋め込まれる**。ビルドする場所に置く（手元なら `.env.local`、GitHub Actions なら Secrets、Workers Builds ならビルド用の変数）。
+`VITE_` の環境変数は**ビルドした時点で JS に埋め込まれる**。ビルドする場所に置く（手元なら `.env.local`、GitHub Actions なら Secrets）。
