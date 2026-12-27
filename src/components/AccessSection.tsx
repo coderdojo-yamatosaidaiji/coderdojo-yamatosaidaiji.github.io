@@ -11,10 +11,10 @@ export default function AccessSection() {
 
       <Reveal
         as="p"
-        className="mb-10 font-bold [word-break:auto-phrase]"
+        className="mb-10 text-sm leading-[1.8] font-bold [word-break:auto-phrase]"
       >
         {ACCESS_INFO.notice}
-        <span className="text-brand">{ACCESS_INFO.noticeAction}</span>
+        <span className="block text-brand">{ACCESS_INFO.noticeAction}</span>
       </Reveal>
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
