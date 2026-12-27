@@ -6,6 +6,7 @@ import PageMeta from "@/components/PageMeta";
 import { Section } from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import WorkCard from "@/components/WorkCard";
+import WorksComingSoon from "@/components/WorksComingSoon";
 import { WORKS } from "@/constants/works";
 import { SECTION_IDS } from "@/constants/sectionIds";
 import { BACK_LINK } from "@/lib/styles";
@@ -31,11 +32,15 @@ export default function Works() {
 
         <SectionHeading en="WORKS" ja="みんなの作品" as="h1" />
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8">
-          {WORKS.map((work) => (
-            <WorkCard key={work.id} work={work} />
-          ))}
-        </div>
+        {WORKS.length === 0 ? (
+          <WorksComingSoon />
+        ) : (
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8">
+            {WORKS.map((work) => (
+              <WorkCard key={work.id} work={work} />
+            ))}
+          </div>
+        )}
       </Section>
 
       <Footer />
