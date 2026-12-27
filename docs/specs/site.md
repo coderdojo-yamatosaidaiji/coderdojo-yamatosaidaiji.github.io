@@ -22,7 +22,7 @@
 | `/blog/:id` | お知らせの本文 | `src/pages/BlogDetail.tsx` |
 | それ以外 | 404 の画面 | `src/pages/NotFound.tsx` |
 
-- 共通のレイアウトは無く、各ページが `Header` と `Footer` を自分で置く。
+- 共通のレイアウトは無く、各ページが `Header` と `Footer` を自分で置く。`Footer` は著作権の1行だけ。
 - 無いパスには中身の無い `404.html` が HTTP 404 で返り、React が画面を出す。
 - `/works` と `/blog/:id` は、開いたときにページの先頭へスクロールする。
 
@@ -69,14 +69,13 @@ flowchart TD
 
 | 表示 | 正本 | 備考 |
 | --- | --- | --- |
-| サイト名・説明・連絡先メール | `src/constants/site.ts` の `SITE_INFO` | 説明はフッターに出る |
+| サイト名・説明 | `src/constants/site.ts` の `SITE_INFO` | 説明は画面には出ず、検索と SNS 向けの `description` に使う |
 | 外部リンク | `src/constants/site.ts` の `EXTERNAL_LINKS` | connpass の URL は `ACCESS_INFO.connpassUrl` にも同じものがあり、2か所で持っている |
 | 活動内容 | `src/constants/activities.ts` | |
 | FAQ | `src/constants/faq.ts` | |
 | 作品 | `src/constants/works.ts` の `WORKS` | 今は0件で、トップと `/works` に「準備中」と出す（`src/components/WorksComingSoon.tsx`）。`WORKS` に足すと一覧に切り替わる |
 | お知らせ | microCMS の `blogs` | 2026-12-20 の時点で記事は0件。取れないときは `src/constants/blog.ts` のサンプル記事（これも仮） |
 | 開催情報・地図 | `src/constants/access.ts` | 地図は Google マップの埋め込み。埋め込みの URL は仮のものらしく、地図が出ないことがある |
-| 奈良県内の Dojo（フッター） | `src/constants/dojo.ts` | `highlight: true`（大和西大寺自身）を除いて出す。`active: false` には「休止中」と付ける。`founded`・`schedule`・`venue` は今は画面に出していない |
 
 ## お知らせ（microCMS）
 

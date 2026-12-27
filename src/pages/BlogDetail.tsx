@@ -30,7 +30,7 @@ export default function BlogDetail() {
   const isInitialLoading = loading && !data && !error;
 
   return (
-    <div className="min-h-screen w-full">
+    <div className="flex min-h-screen w-full flex-col">
       {post && (
         <PageMeta
           title={post.title}

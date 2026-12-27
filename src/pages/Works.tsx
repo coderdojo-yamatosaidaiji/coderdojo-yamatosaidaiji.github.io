@@ -17,7 +17,7 @@ export default function Works() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full">
+    <div className="flex min-h-screen w-full flex-col">
       <PageMeta
         title="みんなの作品"
         description="CoderDojo 大和西大寺に参加している子どもたちが作った作品の一覧です。"
